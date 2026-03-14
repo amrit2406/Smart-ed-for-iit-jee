@@ -1,0 +1,116 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Light, professional SaaS base */
+    --background: 0 0% 100%;
+    --foreground: 222 47% 11%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 222 47% 11%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 222 47% 11%;
+
+    /* Primary: Apex orange */
+    --primary: 25 95% 53%;
+    --primary-foreground: 0 0% 100%;
+    --primary-dark: 24 92% 46%;
+
+    /* Subtle neutrals and surfaces */
+    --secondary: 210 40% 96%;
+    --secondary-foreground: 222 47% 11%;
+
+    --muted: 210 40% 98%;
+    --muted-foreground: 215 16% 47%;
+
+    /* Accent: #9CEE69 (vibrant green) */
+    --accent: 97 84% 64%;
+    --accent-foreground: 222 47% 11%;
+
+    /* Status colors */
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    /* Success uses the same green accent */
+    --success: 97 84% 64%;
+    --success-foreground: 222 47% 11%;
+
+    /* Brownish warning for contrast with orange */
+    --warning: 30 70% 45%;
+    --warning-foreground: 0 0% 100%;
+
+    /* AI / info use blue hues */
+    --ai: 221 83% 53%;
+    --ai-foreground: 0 0% 100%;
+
+    --info: 217 91% 60%;
+    --info-foreground: 0 0% 100%;
+
+    /* Borders / inputs tuned for light UI */
+    --border: 214 32% 91%;
+    --border-light: 210 24% 94%;
+    --input: 214 32% 91%;
+    --ring: 25 95% 53%;
+
+    --radius: 0.75rem;
+
+    /* Surfaces */
+    --surface: 0 0% 100%;
+    --surface-2: 210 40% 98%;
+
+    /* Sidebar tokens (light but slightly tinted) */
+    --sidebar-background: 210 40% 98%;
+    --sidebar-foreground: 222 47% 11%;
+    --sidebar-primary: 25 95% 53%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 210 40% 96%;
+    --sidebar-accent-foreground: 222 47% 11%;
+    --sidebar-border: 214 32% 91%;
+    --sidebar-ring: 25 95% 53%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-bold tracking-tight;
+  }
+}
+
+@layer utilities {
+  .text-gradient-brand {
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-primary to-warning;
+  }
+
+  .text-gradient-ai {
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-ai to-info;
+  }
+
+  .glow-primary {
+    box-shadow: 0 0 40px -10px hsl(var(--primary) / 0.4);
+  }
+
+  .glow-ai {
+    box-shadow: 0 0 40px -10px hsl(var(--ai) / 0.4);
+  }
+
+  .card-surface {
+    @apply bg-card border border-border rounded-xl;
+  }
+
+  .card-surface-elevated {
+    @apply bg-surface-2 border border-border rounded-xl;
+  }
+}
